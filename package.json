@@ -1,0 +1,20 @@
+{
+  "name": "minimal-saas-tdd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SaaS simples com React, Node, testes TDD e scripts de estresse.",
+  "scripts": {
+    "dev": "concurrently \"npm:dev --workspace server\" \"npm:dev --workspace client\"",
+    "test": "npm test --workspaces",
+    "stress:login": "node server/scripts/stress-login.js",
+    "stress:pix": "node server/scripts/stress-pix.js",
+    "stress:register": "node server/scripts/stress-register.js"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
